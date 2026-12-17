@@ -30,7 +30,7 @@ export function SiteFooter({ interior = false }: { interior?: boolean }) {
               className="inline-flex items-center gap-3 text-lg font-bold tracking-tight"
             >
               <Image
-                src="/brand/arun-graphic-logo-v2-transparent.png"
+                src={siteConfig.brandLogo}
                 alt=""
                 width={48}
                 height={48}

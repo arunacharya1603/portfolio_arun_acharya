@@ -115,7 +115,7 @@ export function SiteHeader({ interior = false }: { interior?: boolean }) {
             className="flex shrink-0 items-center gap-3"
           >
             <Image
-              src="/brand/arun-graphic-logo-v2-transparent.png"
+              src={siteConfig.brandLogo}
               alt=""
               width={48}
               height={48}

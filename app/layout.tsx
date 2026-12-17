@@ -35,18 +35,19 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon.ico?v=2",
+        url: "/favicon.ico?v=3",
         type: "image/x-icon",
         sizes: "16x16 32x32 48x48 256x256",
       },
-      { url: "/favicon-16x16.png?v=2", type: "image/png", sizes: "16x16" },
-      { url: "/favicon-32x32.png?v=2", type: "image/png", sizes: "32x32" },
-      { url: "/favicon.png?v=2", type: "image/png", sizes: "256x256" },
+      { url: "/favicon-16x16.png?v=3", type: "image/png", sizes: "16x16" },
+      { url: "/favicon-32x32.png?v=3", type: "image/png", sizes: "32x32" },
+      { url: "/favicon.png?v=3", type: "image/png", sizes: "256x256" },
+      { url: "/favicon.svg?v=3", type: "image/svg+xml", sizes: "any" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon.ico?v=2",
+    shortcut: "/favicon.ico?v=3",
   },
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
