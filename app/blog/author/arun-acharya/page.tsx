@@ -1,4 +1,3 @@
-import { LiquidSurface } from "@/components/ui/liquid-surface";
 import Link from "next/link";
 
 import {
@@ -54,7 +53,9 @@ export default function AuthorPage() {
   return (
     <SeoPageShell
       eyebrow="Author"
-      title={`${siteConfig.name} — ${siteConfig.jobTitle}`}
+      parent={{ label: "Blog", href: "/blog" }}
+      illustration="book"
+      title={`Guides by ${siteConfig.name}`}
       description="Practical guides to planning websites and applications, designing product experiences, integrating APIs, and reviewing performance, grounded in my project work."
     >
       {schemas.map((schema, index) => (
@@ -65,9 +66,8 @@ export default function AuthorPage() {
         />
       ))}
 
-      <section className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+      <section className="profile-intro">
         <article className={seoCardClass}>
-          <LiquidSurface radius={16} />
           <p className="text-sm font-bold text-brand">About the author</p>
           <h2 className="mt-3 font-grotesk text-3xl font-semibold">
             Arun Acharya
@@ -99,9 +99,7 @@ export default function AuthorPage() {
             </Link>
           </div>
         </article>
-
         <article className={seoCardClass}>
-          <LiquidSurface radius={16} />
           <p className="text-sm font-bold text-brand">Primary topics</p>
           <div className="mt-4 grid gap-3">
             {featuredServices.map((service) => (
@@ -121,19 +119,17 @@ export default function AuthorPage() {
           </div>
         </article>
       </section>
-
       <section className="mt-14">
         <h2 className="font-grotesk text-3xl font-semibold">
           Articles by Arun Acharya
         </h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="profile-work">
           {seoBlogPosts.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className={`${seoCardClass} transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-brand-soft`}
+              className={seoCardClass}
             >
-              <LiquidSurface radius={16} />
               <p className="text-sm font-bold text-brand">{post.category}</p>
               <h3 className="mt-3 font-grotesk text-2xl font-semibold">
                 {post.title}
@@ -145,19 +141,17 @@ export default function AuthorPage() {
           ))}
         </div>
       </section>
-
       <section className="mt-14">
         <h2 className="font-grotesk text-3xl font-semibold">
           Project experience behind these guides
         </h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
           {workProjects.filter((project) => ["pivotal-physiocare", "chainreach-ai", "sound-of-meme"].includes(project.slug)).map((project) => (
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
-              className={`${seoCardClass} transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-brand-soft`}
+              className={seoCardClass}
             >
-              <LiquidSurface radius={16} />
               <p className="text-sm font-bold text-brand">
                 {project.shortName}
               </p>

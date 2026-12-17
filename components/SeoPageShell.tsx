@@ -1,50 +1,75 @@
+import "./studio.css";
 import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Container } from "@/components/portfolio/Section";
 import { PageCta } from "@/components/portfolio/PageCta";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 
-export const seoCardClass = "glass-panel min-w-0 rounded-2xl p-6";
+export const seoCardClass = "studio-entry min-w-0";
 export const seoMutedTextClass = "text-subtle";
+
+type Illustration = "project-scope" | "laptop" | "portfolio" | "letter" | "book"
+  | "roadmap" | "calculator" | "parcel" | "globe" | "phone";
+
+type PageShellProps = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  parent?: { label: string; href: string };
+  illustration?: Illustration;
+  heroContent?: ReactNode;
+  children: ReactNode;
+  showFooterCta?: boolean;
+};
 
 export function SeoPageShell({
   eyebrow,
   title,
   description,
-  breadcrumbs,
+  parent,
+  illustration,
   heroContent,
   children,
   showFooterCta = true,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  breadcrumbs?: ReactNode;
-  heroContent?: ReactNode;
-  children: ReactNode;
-  showFooterCta?: boolean;
-}) {
+}: PageShellProps) {
   return (
-    <>
-      <SiteHeader />
-      <main id="main-content" className="min-h-[60vh] pb-16">
-        <Container>
-          {breadcrumbs && <div className="pt-5 sm:pt-6">{breadcrumbs}</div>}
-          <section className={`border-b border-line pb-12 sm:pb-16 lg:pb-20 ${breadcrumbs ? "pt-8 sm:pt-10 lg:pt-12" : "pt-12 sm:pt-16 lg:pt-20"}`}>
-            <p className="mb-5 text-xs font-bold uppercase tracking-widest text-brand">
-              {eyebrow}
-            </p>
-            <h1 className="max-w-5xl text-section">{title}</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-subtle sm:text-lg">
-              {description}
-            </p>
-            {heroContent && <div className="mt-8 sm:mt-10">{heroContent}</div>}
-          </section>
-          <div className="min-w-0 pt-10 sm:pt-14">{children}</div>
-        </Container>
-        {showFooterCta && <PageCta />}
+    <div className="studio">
+      <SiteHeader interior />
+      <main id="main-content">
+        <header className="studio-mast">
+          <Container className="studio-intro">
+            <nav aria-label="Breadcrumb" className="studio-crumbs">
+              <Link href="/">Home</Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              {parent && <>
+                <Link href={parent.href}>{parent.label}</Link>
+                <ChevronRight size={13} aria-hidden="true" />
+              </>}
+              <span aria-current="page">{eyebrow}</span>
+            </nav>
+            <h1>{title}</h1>
+            <p>{description}</p>
+            {heroContent && <div className="studio-hero-content">{heroContent}</div>}
+            {illustration && (
+              <Image
+                src={`/illustrations/${illustration}.webp`}
+                width={816}
+                height={540}
+                alt=""
+                priority
+                sizes="(max-width: 639px) 100px, (max-width: 899px) 200px, 320px"
+                className="studio-art"
+              />
+            )}
+          </Container>
+        </header>
+        <Container className="studio-body">{children}</Container>
+        {showFooterCta && <PageCta interior />}
       </main>
-      <SiteFooter />
-    </>
+      <SiteFooter interior />
+    </div>
   );
 }

@@ -109,7 +109,7 @@ export function ProjectInquiryForm({
             ? `${error} Your details are still here; retry or email Arun directly below.`
             : "Your details are emailed to Arun to respond to your inquiry. The page and referral source are included to understand how you found this site."}
       </p>
-      <Button
+      <Button flat
         variant="accent"
         type="submit"
         disabled={status === "sending"}

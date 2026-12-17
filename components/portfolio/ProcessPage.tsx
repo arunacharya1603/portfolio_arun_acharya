@@ -1,4 +1,3 @@
-import { LiquidSurface } from "@/components/ui/liquid-surface";
 import Link from "next/link";
 import { SeoPageShell } from "@/components/SeoPageShell";
 import { processSteps } from "@/data/portfolio";
@@ -7,37 +6,20 @@ export function ProcessPageContent() {
   return (
     <SeoPageShell
       eyebrow="Process"
-      title="A clear path from idea to launch."
-      description="Good collaboration makes good work. Here’s how we keep the project focused, the decisions clear, and the progress visible."
+      illustration="roadmap"
+      title="From brief to launch"
+      description="You’ll review the scope, design, and working build at each stage. Here’s how we’ll make decisions together and prepare for launch."
     >
-      <div className="grid gap-8 md:grid-cols-2">
-        {processSteps.map((step) => {
-          const Icon = step.icon;
-          return (
-            <article
-              key={step.step}
-              className="glass-panel rounded-3xl p-7 sm:p-9"
-            >
-              <LiquidSurface radius={24} />
-              <div className="flex items-center justify-between text-brand">
-                <Icon
-                  aria-hidden="true"
-                  strokeWidth={1.5}
-                  className="h-7 w-7"
-                />
-                <span className="text-sm font-semibold">{step.step}</span>
-              </div>
-              <h2 className="mt-7 text-2xl font-semibold tracking-tight">
-                {step.title}
-              </h2>
-              <p className="mt-4 text-base leading-8 text-subtle">
-                {step.copy}
-              </p>
-            </article>
-          );
-        })}
-      </div>
-      <section className="mt-14 rounded-xl bg-brand-soft p-7 sm:p-10">
+      <ol className="process-list">
+        {processSteps.map(step => (
+          <li key={step.step}>
+            <span className="studio-label">{step.step}</span>
+            <h2>{step.title}</h2>
+            <p>{step.copy}</p>
+          </li>
+        ))}
+      </ol>
+      <section className="mt-14 studio-panel p-7 sm:p-10">
         <h2 className="text-2xl font-semibold tracking-tight">
           What makes the collaboration work
         </h2>

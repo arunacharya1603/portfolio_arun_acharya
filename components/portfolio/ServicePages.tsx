@@ -1,157 +1,76 @@
-import { GlassLink } from "@/components/ui/glass-link";
-import { LiquidSurface } from "@/components/ui/liquid-surface";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Clock3 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SeoPageShell } from "@/components/SeoPageShell";
-import { textLinkStyles } from "@/components/ui/control-styles";
+import { GlassLink } from "@/components/ui/glass-link";
 import { services } from "@/data/portfolio";
-import { servicePackages } from "@/data/seo";
+import { getServiceProposal } from "@/data/service-proposals";
 import { seoServicePages } from "@/data/seo-content";
-import { cn } from "@/lib/utils";
+import { getWorkProjectBySlug } from "@/data/work-projects";
+import { ServiceBrowser } from "./ServiceBrowser";
 
 export function ServicesPageContent() {
+  const entries = seoServicePages.map(service => {
+    const { slug, relatedWorkSlugs } = service;
+    const overview = services.find(item => item.slug === slug);
+    const proposal = getServiceProposal(slug);
+    const project = relatedWorkSlugs?.length
+      ? getWorkProjectBySlug(relatedWorkSlugs[0])
+      : undefined;
+    const title = overview?.title ?? service.navLabel;
+    const href = `/services/${slug}`;
+
+    return {
+      slug,
+      title,
+      details: (
+        <>
+          <h2>{title}</h2>
+          <p className="service-intro">{overview?.deliver ?? service.heroDescription}</p>
+          <dl className="service-facts">
+            {proposal && <>
+              <div><dt>Starting at</dt><dd>{proposal.startingPriceUSD} / {proposal.startingPriceINR}</dd></div>
+              <div><dt>Typical delivery</dt><dd>{service.detailCopy?.typicalTimeline ?? proposal.typicalTimeline}</dd></div>
+            </>}
+            <div><dt>A good fit for</dt><dd>{overview?.for ?? proposal?.idealFor}</dd></div>
+            <div><dt>What to expect</dt><dd>{overview?.outcome ?? proposal?.shortPromise}</dd></div>
+          </dl>
+          <div className="service-actions">
+            <GlassLink flat variant="primary" href={href}>
+              Explore {title} <ArrowRight size={16} aria-hidden="true" />
+            </GlassLink>
+            <Link className="studio-text-link" href={href + "#proposal"}>Request a proposal</Link>
+          </div>
+          {project && (
+            <Link className="service-example" href={project.href}>
+              <Image src={project.image} width={160} height={90} sizes="160px" alt="" />
+              <span>
+                <span className="studio-label">Related work</span>
+                <strong>{project.shortName} <ArrowUpRight size={16} aria-hidden="true" /></strong>
+                <span>{project.impact}</span>
+              </span>
+            </Link>
+          )}
+        </>
+      ),
+    };
+  });
+
   return (
     <SeoPageShell
       eyebrow="Services"
-      title="The right expertise for your next step."
-      description="Websites, applications, and custom software built around your goals. From product planning and UI/UX to development and launch, every engagement starts with a practical scope."
+      title="Design &amp; development"
+      description="Compare services for a new website, a product launch, or an existing app. See what’s included, how long it takes, and examples of my work."
+      illustration="laptop"
     >
-      <div className="grid gap-6 md:grid-cols-2">
-        {services.map((service) => {
-          const Icon = service.icon;
-          return (
-            <article
-              key={service.slug}
-              className="glass-panel flex flex-col rounded-3xl p-7 sm:p-9"
-            >
-              <LiquidSurface radius={24} />
-              <Icon
-                aria-hidden="true"
-                strokeWidth={1.5}
-                className="h-7 w-7 text-brand"
-              />
-              <h2 className="mt-6 text-2xl font-semibold tracking-tight">
-                {service.title}
-              </h2>
-              <p className="mt-4 text-base leading-8 text-subtle">
-                {service.deliver}
-              </p>
-              <dl className="mt-6 space-y-5 border-t border-line pt-6">
-                <div>
-                  <dt className="text-sm font-semibold">A good fit for</dt>
-                  <dd className="mt-2 text-sm leading-7 text-subtle">
-                    {service.for}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm font-semibold">
-                    What we’re working toward
-                  </dt>
-                  <dd className="mt-2 text-sm leading-7 text-subtle">
-                    {service.outcome}
-                  </dd>
-                </div>
-              </dl>
-              <Link
-                href={`/services/${service.slug}`}
-                className={textLinkStyles("mt-auto justify-start pt-7")}
-              >
-                Explore {service.title}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </article>
-          );
-        })}
-      </div>
-      <nav aria-label="Specialist services" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-        {seoServicePages
-          .filter((service) => !services.some((item) => item.slug === service.slug))
-          .map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`} className={textLinkStyles()}>
-              {service.navLabel}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
+      <ServiceBrowser entries={entries} />
+      <noscript>
+        <nav className="grid gap-2" aria-label="All services">
+          {entries.map(({ slug, title }) => (
+            <Link className="studio-text-link" href={`/services/${slug}`} key={slug}>{title}</Link>
           ))}
-      </nav>
-    </SeoPageShell>
-  );
-}
-
-export function PricingPageContent() {
-  return (
-    <SeoPageShell
-      eyebrow="Pricing"
-      title="Clear starting points. A scope that fits."
-      description="Plan with transparent package prices. Your final proposal reflects the work, integrations, content, and timeline your project needs."
-    >
-      <div className="grid gap-6 lg:grid-cols-3">
-        {servicePackages.map((pkg, index) => (
-          <article
-            key={pkg.slug}
-            className={cn(
-              "glass-panel flex flex-col rounded-3xl p-7",
-              index === 1 && "border-brand/40 ring-1 ring-brand/20",
-            )}
-          >
-            <LiquidSurface radius={24} />
-            <h2 className="text-xl font-semibold tracking-tight">{pkg.name}</h2>
-            <p className="mt-5 min-h-14 text-sm leading-7 text-subtle">
-              {pkg.bestFor}
-            </p>
-            <p className="mt-8 text-xs font-semibold text-subtle">
-              Starting at
-            </p>
-            <p className="mt-2 text-4xl font-semibold tracking-tight">
-              ${pkg.startingPriceUSD.toLocaleString("en-US")}
-              <span className="ml-2 text-sm font-medium text-subtle">USD</span>
-            </p>
-            <p className="mt-2 text-sm text-subtle">
-              ₹{pkg.startingPriceINR.toLocaleString("en-IN")} INR
-            </p>
-            <p className="mt-6 flex items-start gap-2 text-sm leading-6 text-subtle">
-              <Clock3 aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
-              {pkg.delivery}
-            </p>
-            <ul className="my-7 space-y-4 border-t border-line pt-7">
-              {pkg.features.map((feature) => (
-                <li key={feature} className="flex gap-3 text-sm leading-6">
-                  <Check
-                    aria-hidden="true"
-                    className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-                  />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <GlassLink
-              href={`/services/${pkg.slug}#pricing`}
-              variant={index === 1 ? "primary" : "secondary"}
-              className={"mt-auto"}
-            >
-              View {pkg.name} scope
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </GlassLink>
-          </article>
-        ))}
-      </div>
-      <div className="mt-10 flex flex-col justify-between gap-5 rounded-xl border border-line p-6 sm:flex-row sm:items-center sm:p-8">
-        <div>
-          <h2 className="text-xl font-semibold">
-            Still working out the scope?
-          </h2>
-          <p className="mt-2 text-sm leading-7 text-subtle">
-            Compare packages and prepare a brief with the website cost planner.
-          </p>
-        </div>
-        <GlassLink
-          href="/tools/website-cost-planner"
-          variant={"secondary"}
-          className={"shrink-0"}
-        >
-          Open the planner
-          <ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </GlassLink>
-      </div>
+        </nav>
+      </noscript>
     </SeoPageShell>
   );
 }

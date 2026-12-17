@@ -1,4 +1,4 @@
-import { PricingPageContent } from "@/components/StudioPortfolio";
+import { PricingPageContent } from "./PricingPageContent";
 import { servicePackages } from "@/data/seo";
 import { siteConfig } from "@/lib/site";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";

@@ -9,9 +9,11 @@ export function ProjectCard({
   project,
   headingAs: Heading = "h3",
   imageSide,
+  interior = false,
 }: {
   project: WorkProject;
   headingAs?: "h2" | "h3";
+  interior?: boolean;
   imageSide?: "left" | "right";
 }) {
   const isRow = imageSide !== undefined;
@@ -32,11 +34,11 @@ export function ProjectCard({
           className={cn(
             isRow
               ? "min-w-0 overflow-hidden rounded-lg"
-              : "glass-panel overflow-hidden rounded-3xl p-4 transition-all duration-300 group-hover:border-brand/25 group-hover:shadow-showcase motion-safe:group-hover:-translate-y-1 sm:p-6",
+              : interior ? "overflow-hidden rounded-md" : "glass-panel overflow-hidden rounded-3xl p-4 transition-all duration-300 group-hover:border-brand/25 group-hover:shadow-showcase motion-safe:group-hover:-translate-y-1 sm:p-6",
             imageSide === "right" && "md:col-start-2 md:row-start-1",
           )}
         >
-          {!isRow && <LiquidSurface radius={24} />}
+          {!isRow && !interior && <LiquidSurface radius={24} />}
           <div
             className={cn(
               "relative overflow-hidden rounded-lg",
@@ -93,9 +95,9 @@ export function ProjectCard({
           {!isRow && (
             <div
               aria-hidden="true"
-              className="glass-panel grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink transition-colors group-hover:border-brand group-hover:text-brand"
+              className={cn(!interior && "glass-panel", "grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink transition-colors group-hover:border-brand group-hover:text-brand")}
             >
-              <LiquidSurface radius={22} compact />
+              {!interior && <LiquidSurface radius={22} compact />}
               <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
             </div>
           )}

@@ -1,12 +1,7 @@
-import StudioPortfolio from "@/components/StudioPortfolio";
-import { homeCapabilities } from "@/components/portfolio/HomePage";
-import { homeWorkProjects } from "@/data/work-projects";
+import HomePage from "@/components/portfolio/HomePage";
+import { featuredProjects, homeCapabilities } from "@/components/portfolio/home/content";
 import { siteConfig } from "@/lib/site";
-import {
-  absoluteUrl,
-  breadcrumbJsonLd,
-  createPageMetadata,
-} from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
 export function generateMetadata() {
   return createPageMetadata({
@@ -61,11 +56,11 @@ const homeWorkItemListJsonLd = {
   "@type": "ItemList",
   "@id": `${siteConfig.url}/#work-itemlist`,
   name: "Project roles and engineering contributions by Arun Acharya",
-  itemListElement: homeWorkProjects.map((project, index) => ({
+  itemListElement: featuredProjects.map((project, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: project.name,
-    item: absoluteUrl(`/work/${project.slug}`),
+    name: project.title,
+    item: absoluteUrl(project.href),
   })),
 };
 
@@ -86,7 +81,7 @@ export default function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
-      <StudioPortfolio />
+      <HomePage />
     </>
   );
 }

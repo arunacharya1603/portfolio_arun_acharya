@@ -16,15 +16,16 @@ export const metadata = createPageMetadata({
 export default function ContactPage() {
   return (
     <SeoPageShell
-      eyebrow="Work with Arun"
-      title="Let’s scope your next build."
-      description="Share what you want to achieve and what is getting in the way. You’ll speak directly with the developer doing the work."
+      eyebrow="Contact"
+      illustration="letter"
+      title="Start a project"
+      description="Tell me what you’re building, who it’s for, and what’s getting in the way. You’ll speak directly with me, the developer doing the work."
       showFooterCta={false}
     >
-      <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+      <div className="contact-layout">
         <ProjectInquiryForm source="contact-page" />
-        <aside className="space-y-5 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <section className="border-b border-line pb-7">
+        <aside className="contact-aside space-y-5">
+          <section className="pb-3">
             <h2 className="text-2xl font-semibold tracking-tight">
               Prefer to talk it through?
             </h2>
@@ -32,7 +33,7 @@ export default function ContactPage() {
               Book a short intro call with me to discuss your idea, ask questions,
               and work out the next step.
             </p>
-            <GlassLink
+            <GlassLink flat
               href={siteConfig.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"

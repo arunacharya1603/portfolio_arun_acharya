@@ -1,0 +1,112 @@
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+.toolbar h2 { font-size: clamp(1.65rem, 2.6vw, 2.1rem); font-weight: 730; letter-spacing: -.047em; line-height: 1.2; }
+.toolbar p, .planner p, .audience, .delivery { color: var(--muted-ink); font-size: .9375rem; line-height: 1.65; }
+.toolbar p { margin-top: .5rem; }
+.currencies { display: flex; flex: none; padding: .2rem; border-radius: .65rem; background: #f0f2f6; }
+.currencies label, .option { cursor: pointer; }
+.currencies input, .choice > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.currencies span { display: grid; place-items: center; min-width: 3.4rem; min-height: 2.5rem; font-size: .8125rem; font-weight: 700; border-radius: .45rem; color: var(--muted-ink); }
+.currencies input:checked + span { background: white; color: var(--ink); box-shadow: 0 1px 4px #15284924; }
+.currencies input:focus-visible + span, .choice > input:focus-visible + .option { outline: 2px solid var(--blue); outline-offset: 2px; }
+.packages { margin: 0; padding: 0; }
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: .35rem;
+  grid-template-rows: repeat(3, max-content) minmax(max-content, 1fr);
+}
+.choice { display: contents; }
+.option {
+  grid-column: 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: .85rem;
+  min-height: 4rem;
+  padding: .85rem 1rem;
+  border-radius: .65rem;
+  font-size: .9875rem;
+  line-height: 1.45;
+  font-weight: 640;
+  transition: background-color 120ms ease;
+}
+.option:hover { background: #f4f6fa; }
+.dot { width: 1rem; height: 1rem; border: 1.5px solid #8290a7; border-radius: 50%; background: transparent; }
+.choice > input:checked + .option { color: #1f409f; background: #eaf0fd; }
+.choice > input:checked + .option .dot { border: 5px solid var(--blue); background: white; }
+.optionPrice { white-space: nowrap; font-size: 1rem; font-weight: 740; font-variant-numeric: tabular-nums; }
+.inr { display: none; }
+.comparison:has(input[value="INR"]:checked) .usd { display: none; }
+.comparison:has(input[value="INR"]:checked) .inr { display: inline; }
+.scope {
+  display: none;
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: start;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background: #f5f7fa;
+  border-radius: .9rem;
+}
+.choice > input:checked ~ .scope { display: block; }
+.scope h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -.045em; font-weight: 720; line-height: 1.23; }
+.audience { margin-top: .4rem; max-width: 47ch; }
+.amount { margin-block: 1.4rem; line-height: 1.2; }
+.amount > span { display: block; margin-bottom: .3rem; color: var(--muted-ink); font-size: .8rem; font-weight: 580; }
+.amount strong { font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 740; letter-spacing: -.05em; }
+.amount small { color: var(--muted-ink); font-size: .8rem; font-weight: 650; letter-spacing: 0; }
+.scope h4, .planner h3 { font-weight: 710; }
+.scope h4 { font-size: .95rem; }
+.scope ul { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.15rem; margin-block: .75rem 1.3rem; }
+.scope li, .delivery, .link { display: flex; gap: .55rem; }
+.scope li { align-items: start; color: #38465b; font-size: .875rem; line-height: 1.55; }
+.scope li svg, .delivery svg { flex: none; margin-top: .23rem; }
+.scope li svg { color: #375c9e; }
+.delivery { font-size: .875rem; }
+.delivery b { color: var(--ink); font-weight: 650; margin-right: .25rem; }
+.link { align-items: center; width: fit-content; min-height: 2.75rem; color: var(--blue); font-size: .9rem; font-weight: 680; }
+.link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.scope .link { margin-top: .4rem; }
+.planner { grid-column: 1; grid-row: 4; align-self: start; margin: 2rem 1rem 0; max-width: 38ch; }
+.planner h3 { font-size: 1.06rem; letter-spacing: -.025em; }
+.planner p { margin-top: .4rem; font-size: .875rem; }
+.planner .link { margin-top: .2rem; }
+
+@media (max-width: 899px) {
+  .picker { column-gap: 1.5rem; }
+  .scope ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 699px) {
+  .picker { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .option { min-height: 3.35rem; }
+  .scope { grid-column: 1; grid-row: 4; margin-top: .85rem; }
+  .planner { grid-row: 5; margin: 1.5rem .2rem 0; }
+  .scope ul { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+}
+@media (max-width: 639px) {
+  .toolbar { align-items: start; flex-wrap: wrap; gap: .7rem; margin-bottom: .8rem; }
+  .toolbar > div { flex: 1 1 12rem; }
+  .toolbar p { font-size: .875rem; }
+  .currencies span { min-width: 2.75rem; }
+  .option { padding-inline: .7rem; gap: .6rem; font-size: .9375rem; }
+  .optionPrice { font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .option { transition: none; }
+}
+@media (forced-colors: active) {
+  .choice > input:checked + .option .dot { border-color: Highlight; }
+  .currencies input:checked + span { outline: 2px solid Highlight; }
+}
+@media print {
+  .picker, .choice, .choice .scope { display: block; }
+  .currencies, .option { display: none; }
+  .scope { margin-block: 1rem; break-inside: avoid; }
+}

@@ -27,7 +27,7 @@ function extract(html, source) {
     if (!["www.arunacharya1603.in", "arunacharya1603.in"].includes(url.hostname)) continue;
     const anchor = plainText(match[2]) || decode(/\baria-label="([^"]*)"/.exec(match[1])?.[1] || "");
     const inMain = match.index > mainStart && match.index < mainEnd;
-    const sharedCta = inMain && anchor === "Start Project" && html.slice(Math.max(mainStart, match.index - 2200), match.index).includes("glass-cta");
+    const sharedCta = inMain && anchor === "Start Project" && /(?:glass|studio)-cta/.test(html.slice(Math.max(mainStart, match.index - 2200), match.index));
     links.push({ source, target: url.pathname, href: decode(href[1]), anchor,
       context: inMain && !sharedCta, self: url.pathname === source,
       hash: url.hash, origin: url.origin, nofollow: /\brel="[^"]*nofollow/.test(match[1]) });

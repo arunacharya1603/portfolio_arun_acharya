@@ -22,7 +22,7 @@ function ContentsLinks({ activeId }: { activeId: string | null }) {
           <a
             href={`#${id}`}
             aria-current={activeId === id ? "location" : undefined}
-            className="-ml-3 flex min-h-10 items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2 text-sm font-medium text-subtle transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand aria-[current=location]:border-brand aria-[current=location]:bg-brand/10 aria-[current=location]:text-brand"
+            className="-ml-3 flex min-h-11 items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2 text-sm font-medium text-subtle transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand aria-[current=location]:border-brand aria-[current=location]:bg-brand/10 aria-[current=location]:text-brand"
           >
             <span aria-hidden="true" className="text-[11px] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
             {label}
@@ -86,7 +86,7 @@ export function CaseStudyContents() {
   }, []);
 
   return (
-    <aside className="min-w-0 lg:sticky lg:top-28">
+    <aside className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pl-3">
       <nav aria-label="Case study contents" className="hidden lg:block">
         <p className="mb-4 text-xs font-bold uppercase tracking-widest">Inside this project</p>
         <ContentsLinks activeId={activeId} />

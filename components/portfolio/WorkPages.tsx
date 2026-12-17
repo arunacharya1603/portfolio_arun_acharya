@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { SeoPageShell } from "@/components/SeoPageShell";
 import { GlassLink } from "@/components/ui/glass-link";
 import { textLinkStyles } from "@/components/ui/control-styles";
@@ -9,20 +9,50 @@ import { getWorkProjectBySlug, workProjects, type WorkProject } from "@/data/wor
 import type { ProjectCaseStudy } from "@/data/case-studies";
 import { getSeoServicePage, seoBlogPosts } from "@/data/seo-content";
 import { ProjectCard } from "./ProjectCard";
+import { Directory } from "./Directory";
 import { CaseStudyContents } from "./CaseStudyContents";
+
+function projectType(project: WorkProject) {
+  if (project.status.includes("Demo")) return "Demos";
+  if (project.relatedServiceSlugs.some(slug => ["landing-pages", "small-business-websites"].includes(slug))) {
+    return "Websites";
+  }
+  return "Web apps";
+}
 
 export function WorkPageContent() {
   return (
     <SeoPageShell
-      eyebrow="Selected work"
-      title="Real projects. Thoughtful execution."
-      description="Websites, product interfaces, and full-stack builds. Explore the brief, my contribution, and the decisions behind each project."
+      eyebrow="Work"
+      title="Selected projects"
+      illustration="portfolio"
+      description="Explore websites and apps I’ve built, from local booking sites to SaaS dashboards. Each case study explains the brief, my role, and what I delivered."
     >
-      <div className="space-y-14 sm:space-y-20 lg:space-y-28">
-        {workProjects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} headingAs="h2" imageSide={index % 2 === 0 ? "left" : "right"} />
-        ))}
-      </div>
+      <Directory noun="project" placeholder="Project or technology" entries={workProjects.map((project, index) => ({
+        id: project.slug,
+        group: projectType(project),
+        search: [project.name, project.role, project.caseStudy.category, project.listingSummary, ...project.stack].join(" "),
+        content: (
+          <article className="project-record">
+            <Link className="project-image" href={project.href} aria-label={`Explore ${project.shortName}`}>
+              <Image src={project.image} alt={project.caseStudy.preview.alt}
+                width={project.imageSize.width} height={project.imageSize.height} priority={index < 2}
+                sizes="(min-width: 1200px) 540px, (min-width: 768px) 45vw, 100vw"
+                className={project.imageFit === "contain" ? "object-contain" : "object-cover"} />
+            </Link>
+            <div className="project-copy">
+              <p className="studio-label">{project.caseStudy.category}</p>
+              <h2><Link href={project.href}>{project.shortName}</Link></h2>
+              <p className="project-role">{project.role}</p>
+              <p className="project-impact">{project.impact}</p>
+              <div className="project-actions">
+                <Link className="studio-text-link" href={project.href}>View case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <details><summary>Contribution details <ChevronDown size={15} aria-hidden="true" /></summary><p>{project.listingSummary}</p></details>
+              </div>
+            </div>
+          </article>
+        ),
+      }))} />
     </SeoPageShell>
   );
 }
@@ -31,7 +61,7 @@ const bodyText = "text-base leading-8 text-subtle";
 
 function StorySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-28 border-t border-line pt-8 sm:pt-10">
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-28">
       <h2 id={`${id}-heading`} className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
       <div className="mt-6 space-y-6">{children}</div>
     </section>
@@ -53,7 +83,7 @@ function Points({ items }: { items: string[] }) {
 
 function ImplementationFlow({ flow }: { flow: NonNullable<ProjectCaseStudy["flow"]> }) {
   return (
-    <figure className="rounded-xl bg-surface/80 p-5 sm:p-7">
+    <figure className="studio-panel p-5 sm:p-7">
       <h3 className="text-lg font-semibold tracking-tight">{flow.title}</h3>
       <ol className="mt-6 grid gap-8 xl:grid-cols-4 xl:gap-6">
         {flow.steps.map((step, index) => (
@@ -68,7 +98,7 @@ function ImplementationFlow({ flow }: { flow: NonNullable<ProjectCaseStudy["flow
           </li>
         ))}
       </ol>
-      <figcaption className="mt-6 border-t border-line pt-4 text-xs leading-6 text-subtle">{flow.caption}</figcaption>
+      <figcaption className="mt-5 text-xs leading-6 text-subtle">{flow.caption}</figcaption>
     </figure>
   );
 }
@@ -83,7 +113,7 @@ export function WorkProjectPageContent({ project }: { project: WorkProject }) {
   const services = project.relatedServiceSlugs.map(getSeoServicePage).filter(Boolean);
   const guides = seoBlogPosts.filter((post) => post.relatedWorkSlugs?.includes(project.slug)).slice(0, 2);
   const projectLink = project.externalUrl && (
-    <GlassLink href={project.externalUrl} target="_blank" rel="noopener noreferrer" variant="primary">
+    <GlassLink flat href={project.externalUrl} target="_blank" rel="noopener noreferrer" variant="primary">
       {project.status.includes("Demo") ? "View interface demo" : "Visit project website"}
       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
     </GlassLink>
@@ -91,44 +121,38 @@ export function WorkProjectPageContent({ project }: { project: WorkProject }) {
 
   return (
     <SeoPageShell
-      eyebrow={`${project.status.includes("Demo") ? "Demo case study" : "Case study"} · ${story.category}`}
+      eyebrow={project.shortName}
+      parent={{ label: "Work", href: "/work" }}
       title={story.headline}
       description={story.summary}
-      breadcrumbs={
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-6 text-subtle sm:text-sm">
-            <li><Link href="/" className="hover:text-brand">Home</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
-            <li><Link href="/work" className="hover:text-brand">Work</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
-            <li><span aria-current="page" className="text-ink">{project.shortName}</span></li>
-          </ol>
-        </nav>
-      }
       heroContent={
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-10">
-          <figure className="min-w-0">
-            <Image src={project.image} alt={story.preview.alt} width={project.imageSize.width} height={project.imageSize.height}
-              priority sizes="(min-width: 1400px) 825px, (min-width: 1024px) 62vw, 94vw"
-              className="h-auto w-full rounded-lg" />
-            <figcaption className="mt-3 max-w-3xl text-xs leading-6 text-subtle">{story.preview.caption}</figcaption>
-          </figure>
-          <div className="min-w-0 lg:border-l lg:border-line lg:pl-8">
-            <dl className="grid grid-cols-2 gap-x-5 gap-y-6">
-              <div><dt className="text-xs text-subtle">My role</dt><dd className="mt-2 text-sm font-semibold leading-6">{project.role}</dd></div>
-              <div><dt className="text-xs text-subtle">Project status</dt><dd className="mt-2 text-sm font-semibold leading-6">{project.status}</dd></div>
-              <div className="col-span-2"><dt className="text-xs text-subtle">Technology</dt><dd className="mt-2 text-sm font-medium leading-7">{project.stack.join(" / ")}</dd></div>
-            </dl>
-            <p className="mt-6 text-sm leading-7 text-subtle">A project story by <Link href="/about" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand">Arun Acharya</Link>.</p>
-            {projectLink && <div className="mt-6">{projectLink}</div>}
-            <a href="#contribution" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-brand">Explore the implementation <ArrowDown aria-hidden="true" className="h-4 w-4" /></a>
-          </div>
+        <div className="case-actions">
+          <Link href="/contact" className="studio-button studio-button--primary">Discuss a similar project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <a href="#contribution" className="studio-text-link">Explore the implementation <ArrowDown size={16} aria-hidden="true" /></a>
         </div>
       }
     >
-      <div className="grid items-start gap-10 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-14 xl:gap-20">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-10">
+        <figure className="min-w-0">
+          <Image src={project.image} alt={story.preview.alt} width={project.imageSize.width} height={project.imageSize.height}
+            priority sizes="(min-width: 1400px) 825px, (min-width: 1024px) 62vw, 94vw"
+            className="h-auto w-full rounded-lg" />
+          <figcaption className="mt-3 max-w-3xl text-xs leading-6 text-subtle">{story.preview.caption}</figcaption>
+        </figure>
+        <div className="min-w-0">
+          <p className="studio-label mb-5">{project.status.includes("Demo") ? "Demo case study" : "Case study"} · {story.category}</p>
+          <dl className="grid grid-cols-2 gap-x-5 gap-y-6">
+            <div><dt className="text-xs text-subtle">My role</dt><dd className="mt-2 text-sm font-semibold leading-6">{project.role}</dd></div>
+            <div><dt className="text-xs text-subtle">Project status</dt><dd className="mt-2 text-sm font-semibold leading-6">{project.status}</dd></div>
+            <div className="col-span-2"><dt className="text-xs text-subtle">Technology</dt><dd className="mt-2 text-sm font-medium leading-7">{project.stack.join(" / ")}</dd></div>
+          </dl>
+          <p className="mt-6 text-sm leading-7 text-subtle">A project story by <Link href="/about" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand">Arun Acharya</Link>.</p>
+          {projectLink && <div className="mt-6">{projectLink}</div>}
+        </div>
+      </div>
+      <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-14 xl:gap-20">
         <CaseStudyContents key={project.slug} />
-        <article id="case-study" aria-label={`${project.shortName} case study`} className="min-w-0 max-w-3xl scroll-mt-28 space-y-14 sm:space-y-20">
+        <article id="case-study" aria-label={`${project.shortName} case study`} className="min-w-0 max-w-3xl scroll-mt-28 space-y-12 sm:space-y-14">
           <StorySection id="contribution" title="The brief and my contribution">
             <p className={bodyText}>{project.problem}</p>
             <div className="border-l-2 border-brand pl-5 sm:pl-6">
@@ -150,18 +174,18 @@ export function WorkProjectPageContent({ project }: { project: WorkProject }) {
           <StorySection id="decisions" title="Technical decisions and trade-offs">
             <div className="space-y-5">
               {story.decisions.map((decision, index) => (
-                <div key={decision.title} className="rounded-xl border border-line bg-surface/60 p-5 sm:p-7">
+                <div key={decision.title} className="decision-note">
                   <p className="text-xs font-semibold uppercase tracking-widest text-brand">Decision {String(index + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 text-xl font-semibold tracking-tight">{decision.title}</h3>
                   <p className={`mt-4 ${bodyText}`}>{decision.choice}</p>
-                  <p className="mt-5 border-t border-line pt-4 text-sm leading-7 text-subtle"><span className="font-semibold text-ink">Trade-off: </span>{decision.tradeoff}</p>
+                  <p className="mt-4 text-sm leading-7 text-subtle"><span className="font-semibold text-ink">Trade-off: </span>{decision.tradeoff}</p>
                 </div>
               ))}
             </div>
           </StorySection>
           <StorySection id="challenges" title="Challenges and solutions">
             {story.challenges.map((challenge) => (
-              <div key={challenge.title} className="border-b border-line pb-7 last:border-0 last:pb-0">
+              <div key={challenge.title} className="pb-4 last:pb-0">
                 <h3 className="text-xl font-semibold tracking-tight">{challenge.title}</h3>
                 <p className={`mt-4 ${bodyText}`}>{challenge.problem}</p>
                 <div className="mt-5 border-l-2 border-brand/40 pl-5"><p className="text-xs font-bold uppercase tracking-widest text-brand">The approach</p><p className={`mt-2 ${bodyText}`}>{challenge.solution}</p></div>
@@ -196,11 +220,11 @@ export function WorkProjectPageContent({ project }: { project: WorkProject }) {
           </StorySection>
         </article>
       </div>
-      <section aria-labelledby="related-projects-heading" className="mt-16 border-t border-line pt-10 sm:mt-24 sm:pt-14">
+      <section aria-labelledby="related-projects-heading" className="mt-16 sm:mt-24">
         <p className="text-xs font-bold uppercase tracking-widest text-brand">Continue exploring</p>
         <h2 id="related-projects-heading" className="mt-3 text-3xl font-semibold tracking-tight">Related project stories</h2>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
-          {related.map((item) => <ProjectCard key={item.slug} project={item} />)}
+          {related.map((item) => <ProjectCard key={item.slug} project={item} interior />)}
         </div>
       </section>
     </SeoPageShell>

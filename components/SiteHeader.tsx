@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, CalendarDays, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { LiquiGlass } from "@liqui-design/glass";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,17 @@ const navigation = [
   { name: "Blog", href: "/blog" },
 ];
 
-export function SiteHeader() {
+function HeaderFrame({ interior, children }: { interior: boolean; children: ReactNode }) {
+  if (interior) return <div className="studio-nav-frame">{children}</div>;
+  return (
+    <LiquiGlass {...cardGlass} radius={16} blur={2} frost={0.35} bezel={18}
+      className="liquid-navigation mx-auto max-w-site rounded-lg">
+      {children}
+    </LiquiGlass>
+  );
+}
+
+export function SiteHeader({ interior = false }: { interior?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -86,7 +96,7 @@ export function SiteHeader() {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
-      className="sticky top-0 z-50 px-3 py-3 sm:px-6 sm:py-4"
+      className={interior ? "studio-header sticky top-0 z-50" : "sticky top-0 z-50 px-3 py-3 sm:px-6 sm:py-4"}
     >
       <a
         href="#main-content"
@@ -94,14 +104,7 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <LiquiGlass
-        {...cardGlass}
-        radius={16}
-        blur={2}
-        frost={0.35}
-        bezel={18}
-        className="liquid-navigation mx-auto max-w-site rounded-lg"
-      >
+      <HeaderFrame interior={interior}>
         <nav
           aria-label="Primary navigation"
           className="flex h-[72px] items-center justify-between gap-4 px-4 sm:px-6"
@@ -140,6 +143,7 @@ export function SiteHeader() {
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <GlassLink
+              flat={interior}
               href={siteConfig.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -154,6 +158,7 @@ export function SiteHeader() {
               <span className="sr-only"> (opens in a new tab)</span>
             </GlassLink>
             <Button
+              flat={interior}
               ref={toggleRef}
               type="button"
               onClick={() => setOpen(!open)}
@@ -184,6 +189,7 @@ export function SiteHeader() {
             <div className="mx-auto grid max-w-3xl gap-1 sm:grid-cols-2">
               {navigation.map((item) => navLink(item, true))}
               <GlassLink
+                flat={interior}
                 href="/contact"
                 onClick={() => setOpen(false)}
                 className="mt-3 sm:col-start-1"
@@ -194,6 +200,7 @@ export function SiteHeader() {
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </GlassLink>
               <GlassLink
+                flat={interior}
                 href={siteConfig.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -211,7 +218,7 @@ export function SiteHeader() {
             </div>
           </nav>
         )}
-      </LiquiGlass>
+      </HeaderFrame>
     </header>
   );
 }

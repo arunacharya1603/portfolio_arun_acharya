@@ -23,9 +23,9 @@ export function InstallCommand() {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface/90 p-3 shadow-card sm:p-4">
+      <div className="install-line flex items-center justify-between gap-3 p-3 sm:p-4">
         <code className="min-w-0 break-all font-mono text-sm font-semibold text-ink sm:text-base">{command}</code>
-        <Button
+        <Button flat
           type="button"
           size="sm"
           className="shrink-0"

@@ -4,12 +4,12 @@ import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { Container } from "./Section";
 
-export function PageCta() {
+export function PageCta({ interior = false }: { interior?: boolean }) {
   return (
-    <section className="py-16 sm:py-24">
+    <section className={interior ? "studio-cta" : "py-16 sm:py-24"}>
       <Container>
-        <div className="glass-panel glass-cta rounded-3xl px-6 py-12 sm:p-14 lg:flex lg:items-center lg:justify-between lg:gap-12">
-          <LiquidSurface radius={24} />
+        <div className={interior ? "studio-cta-inner" : "glass-panel glass-cta rounded-3xl px-6 py-12 sm:p-14 lg:flex lg:items-center lg:justify-between lg:gap-12"}>
+          {!interior && <LiquidSurface radius={24} />}
           <div className="max-w-2xl">
             <h2 className="text-section">Have something in mind?</h2>
             <p className="mt-4 max-w-xl text-base leading-8 text-subtle">
@@ -19,11 +19,12 @@ export function PageCta() {
           </div>
           <div className="mt-7 shrink-0 lg:mt-0">
             <div className="flex flex-col gap-3 sm:flex-row">
-              <GlassLink href="/contact" analyticsEvent="start_project_click" analyticsLocation="page_cta">
+              <GlassLink flat={interior} href="/contact" analyticsEvent="start_project_click" analyticsLocation="page_cta">
                 Start Project
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </GlassLink>
               <GlassLink
+                flat={interior}
                 href={siteConfig.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"

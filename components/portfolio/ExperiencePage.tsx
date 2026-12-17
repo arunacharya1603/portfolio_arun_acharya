@@ -7,18 +7,19 @@ export function ExperiencePageContent() {
   return (
     <SeoPageShell
       eyebrow="Experience"
-      title="Building products. Taking ownership."
+      illustration="portfolio"
+      title="Engineering experience"
       description="Frontend engineering at Persist Ventures since November 2024, alongside freelance and personal work across music, immersive products, analytics, education, and healthcare interfaces."
     >
-      <div className="space-y-10">
+      <div className="space-y-16">
         {experience.map((item) => (
           <article
             key={item.product}
-            className="grid gap-6 border-b border-line pb-10 last:border-b-0 md:grid-cols-[240px_1fr] lg:gap-12"
+            className="experience-item grid gap-6 md:grid-cols-[240px_1fr] lg:gap-12"
           >
             <div>
               {item.period && (
-                <p className="text-sm font-semibold text-brand">{item.period}</p>
+                <p className="studio-label">{item.period}</p>
               )}
               <p className="mt-2 text-sm leading-7 text-subtle">
                 {item.company}
@@ -60,16 +61,7 @@ export function ExperiencePageContent() {
                   Visit {item.product} website
                 </a>
               )}
-              <div className="mt-6 flex flex-wrap gap-2">
-                {item.stack.map((name) => (
-                  <span
-                    key={name}
-                    className="rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-subtle"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
+              <p className="tech-line">{item.stack.join("  /  ")}</p>
             </div>
           </article>
         ))}

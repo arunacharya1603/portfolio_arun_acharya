@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LiquidSurface } from "@/components/ui/liquid-surface";
 
-export function SeoEngineeringCard({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) {
+export function SeoEngineeringCard({ headingLevel = "h2", interior = false }: { headingLevel?: "h2" | "h3"; interior?: boolean }) {
   const Heading = headingLevel;
   return (
-    <article className="glass-panel min-w-0 rounded-3xl p-6 sm:p-8">
-      <LiquidSurface radius={24} />
+    <article className={interior ? "package-feature" : "glass-panel min-w-0 rounded-3xl p-6 sm:p-8"}>
+      {!interior && <LiquidSurface radius={24} />}
       <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-widest text-brand">
         <span>Public project</span>
         <span aria-hidden="true">·</span>

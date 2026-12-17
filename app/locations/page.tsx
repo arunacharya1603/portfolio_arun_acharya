@@ -1,4 +1,3 @@
-import { LiquidSurface } from "@/components/ui/liquid-surface";
 import Link from "next/link";
 
 import {
@@ -29,18 +28,17 @@ export default function LocationsPage() {
 
   return (
     <SeoPageShell
-      eyebrow="Remote collaboration"
-      title="India-based software and product engineer for clients worldwide"
-      description="Work directly with Arun on websites, applications, MVPs, APIs, and custom software. Projects run remotely with written scope, clear milestones, timezone-friendly updates, and documented handover."
+      eyebrow="Locations"
+      illustration="globe"
+      title="Remote collaboration"
+      description="I’m based in India and work with clients worldwide on websites, apps, MVPs, APIs, and custom software. We agree on scope and milestones in writing, with updates that fit your time zone."
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-
-      <section className="grid gap-5 md:grid-cols-2">
+      <section className="grid gap-10 md:grid-cols-2 lg:gap-16">
         <article className={seoCardClass}>
-          <LiquidSurface radius={16} />
           <p className="text-sm font-bold text-brand">
             How remote delivery works
           </p>
@@ -64,9 +62,7 @@ export default function LocationsPage() {
             </li>
           </ul>
         </article>
-
         <article className={seoCardClass}>
-          <LiquidSurface radius={16} />
           <p className="text-sm font-bold text-brand">Commercial clarity</p>
           <h2 className="mt-3 font-grotesk text-3xl font-semibold">
             Scope and currency agreed before development
@@ -92,7 +88,6 @@ export default function LocationsPage() {
           </div>
         </article>
       </section>
-
       <section className="mt-12">
         <p className="text-sm font-bold text-brand">
           Markets currently served remotely
@@ -105,27 +100,16 @@ export default function LocationsPage() {
           depends on project fit, communication overlap, and the agreed delivery
           schedule.
         </p>
-        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {locationMarkets.map((location) => (
-            <article
-              key={location.slug}
-              className="rounded-lg border border-line bg-surface p-4"
-            >
-              <h3 className="font-grotesk text-xl font-semibold">
-                {location.city}
-              </h3>
-              <p className={`mt-2 text-sm ${seoMutedTextClass}`}>
-                {location.region}, {location.country}
-              </p>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand">
-                Remote delivery
-              </p>
-            </article>
+        <ul className="market-list">
+          {locationMarkets.map(location => (
+            <li key={location.slug}>
+              <div><h3>{location.city}</h3><p>{location.region}, {location.country}</p></div>
+              <span className="studio-label">Remote delivery</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
-
-      <section className="mt-12 flex flex-col gap-5 rounded-lg border border-brand/30 bg-brand-soft p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+      <section className="mt-12 flex flex-col gap-5 studio-panel p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="font-grotesk text-3xl font-semibold">
             Discuss the right scope first

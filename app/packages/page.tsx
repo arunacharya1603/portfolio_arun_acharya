@@ -13,8 +13,9 @@ export default function PackagesPage() {
   return (
     <SeoPageShell
       eyebrow="Packages"
-      title="Tools I build and publish."
-      description="Explore my npm packages: what they do, who they help, and how to get started."
+      illustration="parcel"
+      title="Developer tools"
+      description="Explore the tools I publish on npm, with installation instructions and examples you can use in your projects."
     >
       <script
         type="application/ld+json"
@@ -27,7 +28,7 @@ export default function PackagesPage() {
           ),
         }}
       />
-      <SeoEngineeringCard />
+      <SeoEngineeringCard interior />
     </SeoPageShell>
   );
 }

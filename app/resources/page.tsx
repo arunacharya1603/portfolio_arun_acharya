@@ -1,6 +1,6 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { GlassLink } from "@/components/ui/glass-link";
-import { LiquidSurface } from "@/components/ui/liquid-surface";
 import { SeoPageShell } from "@/components/SeoPageShell";
 import { seoBlogPosts } from "@/data/seo-content";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
@@ -15,8 +15,9 @@ export const metadata = createPageMetadata({
 export default function ResourcesPage() {
   return (
     <SeoPageShell
-      eyebrow="Make the next build clearer"
-      title="Plan the right website. Know what to ask for."
+      eyebrow="Resources"
+      illustration="roadmap"
+      title="Plan your website project"
       description="Practical resources for founders and service businesses choosing a developer, setting a budget, or improving an existing product."
     >
       <script
@@ -30,8 +31,7 @@ export default function ResourcesPage() {
           ),
         }}
       />
-      <section className="glass-panel grid gap-6 rounded-3xl p-6 sm:p-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-        <LiquidSurface />
+      <section className="studio-panel grid gap-6 p-6 sm:p-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
             Free tool · no signup
@@ -45,15 +45,15 @@ export default function ResourcesPage() {
             inquiry.
           </p>
         </div>
-        <GlassLink
+        <GlassLink flat
           href="/tools/website-cost-planner"
           variant="primary"
           className="justify-self-start md:justify-self-end"
         >
-          Open the cost & scope planner →
+          <span>Open the cost &amp; scope planner</span><ArrowRight size={16} aria-hidden="true" />
         </GlassLink>
       </section>
-      <section className="mt-14 border-y border-line py-8">
+      <section className="mt-14">
         <h2 className="font-grotesk text-3xl font-semibold">Working with an AI coding agent?</h2>
         <p className="mt-4 max-w-3xl text-base leading-8 text-subtle">
           My public project, seo-engineering, gives your agent a workflow for
@@ -69,11 +69,11 @@ export default function ResourcesPage() {
         <h2 className="font-grotesk text-3xl font-semibold">
           Decisions to make before you hire
         </h2>
-        <div className="mt-6 divide-y divide-line">
+        <div className="mt-6 grid gap-9">
           {seoBlogPosts.map((post) => (
             <article
               key={post.slug}
-              className="grid gap-3 py-7 md:grid-cols-[0.25fr_0.75fr]"
+              className="grid gap-3 md:grid-cols-[0.25fr_0.75fr]"
             >
               <p className="text-sm text-brand">
                 {post.category}

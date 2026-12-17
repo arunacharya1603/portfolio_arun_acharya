@@ -12,12 +12,13 @@ export interface ButtonProps
   style?: CSSProperties;
   variant?: "glass" | "accent" | "danger";
   size?: "sm" | "md";
+  flat?: boolean;
   glass?: Partial<LiquiGlassProps>;
 }
 
 // Liqui's lens surrounds the native button, preserving form submission and refs.
 export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
-  { variant = "glass", size = "md", glass, className, style, ...props },
+  { variant = "glass", size = "md", flat, glass, className, style, ...props },
   ref,
 ) {
   const controlClass = cn(
@@ -25,6 +26,17 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     size === "sm" ? "min-h-11 px-4 py-2 text-sm" : "min-h-12 px-6 py-3 text-sm",
     glass?.contentClassName,
   );
+
+  if (flat) {
+    return (
+      <BaseButton
+        {...props}
+        ref={ref}
+        style={style}
+        className={cn("studio-button", variant === "accent" && "studio-button--primary", className)}
+      />
+    );
+  }
 
   if (variant === "danger") {
     return (

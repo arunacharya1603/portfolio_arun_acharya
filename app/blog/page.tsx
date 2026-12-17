@@ -1,9 +1,9 @@
-import { LiquidSurface } from "@/components/ui/liquid-surface";
+import { ArrowUpRight } from "lucide-react";
+import { Directory } from "@/components/portfolio/Directory";
 import Link from "next/link";
 
 import {
   SeoPageShell,
-  seoCardClass,
   seoMutedTextClass,
 } from "@/components/SeoPageShell";
 import { blogUrl, seoBlogPosts } from "@/data/seo-content";
@@ -54,9 +54,10 @@ export default function BlogPage() {
 
   return (
     <SeoPageShell
-      eyebrow="Blog and guides"
-      title="Practical guides to planning your next website or product."
-      description="These articles are built for real client questions: what to build first, when to revamp the frontend, how UI/UX affects development, and how APIs fit into web app projects."
+      eyebrow="Blog"
+      illustration="book"
+      title="Website &amp; product guides"
+      description="Decide what to build first, when to redesign a frontend, and how design and API choices affect your project scope."
     >
       {schemas.map((schema, index) => (
         <script
@@ -66,7 +67,7 @@ export default function BlogPage() {
         />
       ))}
 
-      <section className="mb-8 rounded-lg border border-line bg-surface p-5">
+      <section className="byline">
         <p className={`text-sm leading-7 ${seoMutedTextClass}`}>
           Written by{" "}
           <Link
@@ -80,41 +81,21 @@ export default function BlogPage() {
         </p>
       </section>
 
-      <section className="grid gap-5 md:grid-cols-2">
-        {seoBlogPosts.map((post, index) => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            className={`${seoCardClass} group transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-brand-soft ${
-              index === 0 ? "md:col-span-2" : ""
-            }`}
-          >
-            <LiquidSurface radius={16} />
-            <p className="text-sm font-bold text-brand">
-              {post.category} / {post.readingTime}
-            </p>
-            <h2 className="mt-3 font-grotesk text-3xl font-semibold">
-              {post.title}
-            </h2>
-            <p className={`mt-4 text-sm leading-7 ${seoMutedTextClass}`}>
-              {post.description}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {post.keywords.slice(0, 3).map((keyword) => (
-                <span
-                  key={keyword}
-                  className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-subtle"
-                >
-                  {keyword}
-                </span>
-              ))}
+      <Directory noun="guide" placeholder="Search guides by topic" entries={seoBlogPosts.map(post => ({
+        id: post.slug,
+        search: [post.title, post.category, post.description, ...post.keywords].join(" "),
+        content: (
+          <article className="guide-record">
+            <div className="guide-meta"><p className="studio-label">{post.category}</p><p>{post.readingTime}</p></div>
+            <div>
+              <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
+              <p className="mt-3 text-subtle">{post.description}</p>
+              <p className="guide-keywords">{post.keywords.slice(0, 3).join(" · ")}</p>
             </div>
-            <span className="mt-6 inline-flex text-sm font-semibold text-brand">
-              Read guide
-            </span>
-          </Link>
-        ))}
-      </section>
+            <Link className="studio-text-link" href={`/blog/${post.slug}`}>Read guide <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </article>
+        ),
+      }))} />
     </SeoPageShell>
   );
 }

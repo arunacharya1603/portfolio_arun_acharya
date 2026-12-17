@@ -1,4 +1,5 @@
-import { LiquidSurface } from "@/components/ui/liquid-surface";
+import { ReadingNav } from "@/components/portfolio/ReadingNav";
+import { Question } from "@/components/portfolio/Question";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -76,7 +77,14 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <SeoPageShell
-      eyebrow={`${post.category} / ${post.readingTime}`}
+      parent={{ label: "Blog", href: "/blog" }}
+      eyebrow={post.category}
+      illustration="book"
+      heroContent={
+        <p className="article-byline">
+          <Link href="/blog/author/arun-acharya">Arun Acharya</Link> · {post.readingTime}
+        </p>
+      }
       title={post.title}
       description={post.description}
     >
@@ -88,22 +96,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         />
       ))}
 
-      <nav aria-label="Article navigation" className="mb-6">
-        <Link href="/blog" className="text-sm font-semibold text-brand underline underline-offset-4">
-          All articles
-        </Link>
-      </nav>
-      <article className="grid gap-8 lg:grid-cols-[0.72fr_0.28fr]">
-        <div className={seoCardClass}>
-          <LiquidSurface radius={16} />
-          <div className="rounded-lg border border-line bg-surface p-5">
+      <article className="reading-layout">
+        <ReadingNav links={post.sections.map((section, i) => ({ id: `article-section-${i + 1}`, title: section.heading }))} />
+        <div className="reading-copy">
+          <div className="short-answer">
             <p className="text-sm font-bold text-brand">Short answer</p>
             <p className="mt-3 text-lg leading-8 text-ink">{post.summary}</p>
           </div>
-
           <div className="mt-8 space-y-8">
-            {post.sections.map((section) => (
-              <section key={section.heading}>
+            {post.sections.map((section, i) => (
+              <section id={`article-section-${i + 1}`} key={section.heading}>
                 <h2 className="font-grotesk text-3xl font-semibold">
                   {section.heading}
                 </h2>
@@ -133,7 +135,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
 
           {post.references?.length ? (
-            <section className="mt-8 border-t border-line pt-6">
+            <section className="mt-10">
               <h2 className="text-xl font-semibold">Further reading</h2>
               <ul className="mt-4 space-y-3 text-sm text-brand">
                 {post.references.map((reference) => (
@@ -150,29 +152,23 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             </section>
           ) : null}
 
-          <section className="mt-10 border-t border-line pt-8">
+          <section className="mt-12">
             <h2 className="font-grotesk text-3xl font-semibold">
               Common questions
             </h2>
             <div className="mt-5 grid gap-4">
               {post.faqs.map((faq) => (
-                <article
-                  key={faq.question}
-                  className="rounded-lg border border-line bg-surface p-5"
-                >
-                  <h3 className="font-semibold">{faq.question}</h3>
+                <Question key={faq.question} title={faq.question}>
                   <p className={`mt-2 text-sm leading-7 ${seoMutedTextClass}`}>
                     {faq.answer}
                   </p>
-                </article>
+                </Question>
               ))}
             </div>
           </section>
         </div>
-
-        <aside className="space-y-5">
+        <aside className="reading-related">
           <section className={seoCardClass}>
-            <LiquidSurface radius={16} />
             <p className="text-sm font-bold text-brand">Author and context</p>
             <h2 className="mt-3 font-grotesk text-2xl font-semibold">
               Arun Acharya
@@ -190,9 +186,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               Published {post.datePublished}. Updated {post.dateModified}.
             </p>
           </section>
-
           <section className={seoCardClass}>
-            <LiquidSurface radius={16} />
             <h2 className="font-grotesk text-2xl font-semibold">
               Related services
             </h2>
@@ -208,9 +202,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </div>
           </section>
-
           <section className={seoCardClass}>
-            <LiquidSurface radius={16} />
             <h2 className="font-grotesk text-2xl font-semibold">
               Related work
             </h2>
@@ -239,9 +231,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </Link>
             </div>
           </section>
-
           <section className={seoCardClass}>
-            <LiquidSurface radius={16} />
             <h2 className="font-grotesk text-2xl font-semibold">
               Project discussion
             </h2>

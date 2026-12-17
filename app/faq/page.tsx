@@ -1,13 +1,11 @@
-import { LiquidSurface } from "@/components/ui/liquid-surface";
+import { Question } from "@/components/portfolio/Question";
 import Link from "next/link";
 
 import {
   SeoPageShell,
-  seoCardClass,
   seoMutedTextClass,
 } from "@/components/SeoPageShell";
 import { seoFaqs } from "@/data/seo";
-import { siteConfig } from "@/lib/site";
 import { breadcrumbJsonLd, createPageMetadata, faqJsonLd } from "@/lib/seo";
 
 export function generateMetadata() {
@@ -36,9 +34,10 @@ export default function FaqPage() {
 
   return (
     <SeoPageShell
-      eyebrow="Frequently asked questions"
-      title="Direct answers about hiring Arun Acharya"
-      description={siteConfig.profileDescription}
+      eyebrow="FAQ"
+      illustration="phone"
+      title="Working with me"
+      description="Answers about pricing, delivery, and hiring me to build your website or app. If you have a specific project in mind, you can ask me directly."
     >
       {schemas.map((schema, index) => (
         <script
@@ -48,48 +47,48 @@ export default function FaqPage() {
         />
       ))}
 
-      <section aria-labelledby="faq-heading">
-        <h2 id="faq-heading" className="sr-only">
-          Questions and answers
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {seoFaqs.map((faq) => (
-            <article key={faq.question} className={seoCardClass}>
-              <LiquidSurface radius={16} />
-              <h3 className="font-grotesk text-2xl font-semibold text-ink">
-                {faq.question}
-              </h3>
-              <p className={`mt-4 text-base leading-8 ${seoMutedTextClass}`}>
-                {faq.answer}
-              </p>
-              {faq.question === "Do you work with clients outside India?" && (
-                <Link href="/locations" className="mt-3 inline-flex text-sm font-semibold text-brand underline underline-offset-4">
-                  Remote collaboration details
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="faq-layout">
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" className="sr-only">
+            Questions and answers
+          </h2>
+          <div className="faq-list">
+            {seoFaqs.map((faq) => (
+              <Question key={faq.question} title={faq.question}>
+                <p className={`text-base leading-8 ${seoMutedTextClass}`}>
+                  {faq.answer}
+                </p>
+                {faq.question === "Do you work with clients outside India?" && (
+                  <Link href="/locations" className="mt-3 inline-flex text-sm font-semibold text-brand underline underline-offset-4">
+                    Remote collaboration details
+                  </Link>
+                )}
+              </Question>
+            ))}
+          </div>
+        </section>
 
-      <nav
-        aria-label="Related portfolio information"
-        className="mt-8 flex flex-wrap gap-3"
-      >
-        {[
-          ["Compare services", "/services"],
-          ["See exact pricing", "/pricing"],
-          ["Read case studies", "/work"],
-        ].map(([label, href]) => (
-          <Link
-            key={href}
-            href={href}
-            className="rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink transition hover:border-brand/30 hover:bg-brand-soft"
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
+        <nav
+          aria-label="Related portfolio information"
+          className="faq-related"
+        >
+          <h2 className="studio-label">Related information</h2>
+          {[
+            ["Compare services", "/services"],
+            ["See exact pricing", "/pricing"],
+            ["Read case studies", "/work"],
+            ["Ask a question", "/contact"],
+          ].map(([label, href]) => (
+            <Link
+              key={href}
+              href={href}
+              className="studio-text-link"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </SeoPageShell>
   );
 }

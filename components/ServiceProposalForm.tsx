@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowUpRight, CheckCircle2, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Send } from "lucide-react";
+import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react";
 
 import type { ServiceProposal } from "@/data/service-proposals";
 import type { SeoServicePage } from "@/data/seo-content";
 import { inputClass } from "@/components/ui/control-styles";
+import { GlassLink } from "@/components/ui/glass-link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 import { submitProjectInquiry } from "@/lib/submit-project-inquiry";
@@ -43,6 +44,52 @@ function Field({
   );
 }
 
+type ProposalSelection = {
+  selectedPackage: string;
+  setSelectedPackage: (name: string) => void;
+  defaultPackage: string;
+};
+
+const ProposalContext = createContext<ProposalSelection | null>(null);
+
+export function ProposalProvider({ defaultPackage, children }: {
+  defaultPackage: string;
+  children: ReactNode;
+}) {
+  const [selectedPackage, setSelectedPackage] = useState(defaultPackage);
+  return (
+    <ProposalContext.Provider value={{ selectedPackage, setSelectedPackage, defaultPackage }}>
+      {children}
+    </ProposalContext.Provider>
+  );
+}
+
+function useProposalSelection() {
+  const selection = useContext(ProposalContext);
+  if (!selection) throw new Error("Proposal selection requires a ProposalProvider");
+  return selection;
+}
+
+export function DiscussScopeLink({ name, recommended }: { name: string; recommended?: boolean }) {
+  const { setSelectedPackage } = useProposalSelection();
+
+  return (
+    <GlassLink
+      flat
+      href="#proposal"
+      variant={recommended ? "primary" : "secondary"}
+      className="mt-auto"
+      onClick={event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        setSelectedPackage(name);
+      }}
+    >
+      Discuss this scope <span className="sr-only">for {name}</span>
+      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+    </GlassLink>
+  );
+}
+
 export function ServiceProposalForm({
   service,
   proposal,
@@ -52,10 +99,7 @@ export function ServiceProposalForm({
   proposal: ServiceProposal;
   submitLabel?: string;
 }) {
-  const [selectedPackage, setSelectedPackage] = useState(
-    proposal.packages.find((item) => item.recommended)?.name ??
-      proposal.packages[0].name,
-  );
+  const { selectedPackage, setSelectedPackage, defaultPackage } = useProposalSelection();
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -93,10 +137,7 @@ export function ServiceProposalForm({
         ].join("\n\n"),
       });
       form.reset();
-      setSelectedPackage(
-        proposal.packages.find((item) => item.recommended)?.name ??
-          proposal.packages[0].name,
-      );
+      setSelectedPackage(defaultPackage);
       setSubmitStatus("success");
     } catch {
       setSubmitStatus("error");
@@ -278,7 +319,7 @@ export function ServiceProposalForm({
         />
       </label>
 
-      <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <p
           aria-live="polite"
           className={`max-w-md text-xs leading-5 ${
@@ -295,7 +336,7 @@ export function ServiceProposalForm({
               ? "Couldn’t email the proposal. Your details are still here. Retry or use the email link below."
               : "Your brief, entry page and referral source are emailed to Arun for follow-up."}
         </p>
-        <Button
+        <Button flat
           variant="accent"
           type="submit"
           disabled={submitStatus === "submitting"}

@@ -19,7 +19,7 @@ const footerLinks = [
   ["Contact", "/contact"],
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ interior = false }: { interior?: boolean }) {
   return (
     <footer className="border-t border-surface bg-surface/50 pb-8 pt-12">
       <Container>
@@ -48,6 +48,7 @@ export function SiteFooter() {
               built to work.
             </p>
             <GlassLink
+              flat={interior}
               href={siteConfig.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"

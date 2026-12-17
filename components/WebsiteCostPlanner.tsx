@@ -1,6 +1,5 @@
 "use client";
 
-import { LiquidSurface } from "@/components/ui/liquid-surface";
 import Link from "next/link";
 import { useState } from "react";
 import { ProjectInquiryForm } from "@/components/ProjectInquiryForm";
@@ -42,12 +41,13 @@ export function WebsiteCostPlanner({
   }
 
   return (
-    <div className="space-y-12">
+    <div className="planner space-y-12">
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <h2 className="font-grotesk text-3xl font-semibold">
             Choose your starting scope
           </h2>
+          <a href="#scope-estimate" className="studio-text-link lg:hidden">Jump to estimate ↓</a>
           <label className="block text-sm font-semibold">
             What are you planning?
             <select
@@ -113,10 +113,9 @@ export function WebsiteCostPlanner({
           </fieldset>
         </div>
         <section
-          className="glass-panel rounded-2xl border-brand/30 p-6 sm:p-8"
+          id="scope-estimate" className="scope-summary"
           aria-label="Your project scope"
         >
-          <LiquidSurface radius={16} />
           <div aria-live="polite" aria-atomic="true">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
               Published starting price
@@ -130,7 +129,7 @@ export function WebsiteCostPlanner({
               are ready.
             </p>
           </div>
-          <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm leading-6">
+          <ul className="mt-6 space-y-3 text-sm leading-6">
             {selected.features.map((feature) => (
               <li key={feature}>✓ {feature}</li>
             ))}
@@ -143,10 +142,10 @@ export function WebsiteCostPlanner({
             confirmed in the proposal.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <GlassLink href="#planner-inquiry" variant="primary">
+            <GlassLink flat href="#planner-inquiry" variant="primary">
               Discuss this scope
             </GlassLink>
-            <Button onClick={copyBrief} type="button">
+            <Button flat onClick={copyBrief} type="button">
               {copied ? "Brief copied" : "Copy scope brief"}
             </Button>
           </div>
@@ -175,7 +174,7 @@ export function WebsiteCostPlanner({
       </div>
       <section
         id="planner-inquiry"
-        className="scroll-mt-28 border-t border-line pt-10"
+        className="scroll-mt-28 pt-3"
       >
         <p className="mb-6 text-sm leading-7 text-brand">
           Your inquiry will include: {service.name} · {selected.name} · {price}.
