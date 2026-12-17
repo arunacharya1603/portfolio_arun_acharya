@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run build:world && next dev",
+    "build": "npm run build:world && next build",
+    "build:world": "node world/build.cjs",
+    "test:world": "npm run build:world && node world/test.cjs && node world/test-navigation.cjs && node world/test-models.cjs",
     "start": "next start",
     "lint": "next lint",
     "deploy": "vercel --prod"
@@ -45,6 +47,7 @@
     "vercel": "^34.0.0"
   },
   "devDependencies": {
+    "esbuild": "0.14.47",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^18",

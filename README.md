@@ -11,6 +11,14 @@ The canonical production site is https://arunacharya1603.in. The approved non-ww
 
 Run npm run lint, npx tsc --noEmit --incremental false, node scripts/check-seo-data.cjs, node scripts/check-analytics.cjs, node scripts/check-inquiries.cjs and npm run build. Run node scripts/check-internal-links.cjs against that build. Start the production preview with npm run start -- --port 3005, then run node scripts/check-seo.cjs http://localhost:3005. The inquiry and analytics checks use mocks; they send no real email or Google events. Local checks do not verify Vercel's hostname/TLS redirects.
 
+### Optional 3D portfolio
+
+The homepage links to `/world` with an ordinary anchor. Keep that link free of prefetching. The static route in `app/world/route.ts` serves the full document from `world/index.html`, so the canvas and input handlers have their own page. The return link always goes to `/`, including for direct visits to `/world#services/landing-pages`.
+
+`npm run dev` and `npm run build` first bundle `world/main.js`, read the existing portfolio data via `world/catalog.ts` and create the project textures. Run `npm run build:world` and refresh after editing those files during development. Keep the compressed mesh `public/world/valley.bin` paired with its vertex layout in `world/meshes.json` and the camera track in `public/world/take.json`. Blender is only needed to re-author the landscape.
+
+Run `npm run test:world` to check models, navigation and pricing. After a production build, run `node world/test-isolation.cjs` to check both links and ensure the main pages don't load the 3D resources.
+
 ### Delivery and publishing
 
 Copy .env.example to .env.local for local email delivery. Configure GMAIL_APP_PASSWORD, GMAIL_SMTP_USER and CONTACT_TO_EMAIL in the existing Vercel project's Production environment. Never commit the password. Success is returned only after SMTP accepts the email; this does not independently prove inbox delivery. Vercel does not use the optional local JSON backup as a lead database. Retain the email fallback on all forms.

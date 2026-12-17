@@ -70,6 +70,23 @@ html:has(.home) { scroll-padding-block: 0; }
   padding-block: clamp(60px, 6.25vw, 110px);
 }
 .hero .wrap > div, .estimator > *, .about > *, .questions > * { min-width: 0; }
+.worldLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 15px;
+  margin-bottom: 20px;
+  color: var(--blue);
+  background: #ffffffd9;
+  border: 1px solid #c9d6fc;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: -.015em;
+}
+.worldLink:hover { background: white; border-color: var(--blue); }
+.worldLink svg:last-child { margin-left: 3px; }
 .hero h1 { font-size: clamp(42px, 4.55vw, 69px); font-weight: 790; letter-spacing: -.062em; line-height: 1.1; }
 .hero em { color: #284fd2; }
 .heroArt { width: 104%; max-width: 104%; height: auto; transform: translateX(-4%); }
@@ -407,7 +424,8 @@ html:has(.preview[open]) { overflow: hidden; }
   .header .button { font-size: 13px; padding: 11px 14px; gap: 5px; min-height: 40px; }
   .header .button svg { width: 15px; }
   .header .actions { gap: 5px; }
-  .hero .wrap { padding-block: 43px 36px; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero .wrap { padding-block: 26px 36px; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .worldLink { min-height: 44px; margin-bottom: 16px; font-size: 13px; }
   .hero h1 { font-size: min(9.03vw, 56px); }
   .heroArt { transform: none; width: min(95%, 365px); margin: auto; }
   .lead { margin: 18px 0 25px; font-size: 16px; line-height: 1.55; }

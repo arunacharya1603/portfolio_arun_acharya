@@ -22,6 +22,10 @@
 
 # local tooling, drafts and verification reports
 /output/
+# Generated exclusively for the standalone 3D route
+/public/world/passage.js
+/public/world/content.json
+/public/world/projects/
 /.agents/
 /skills-lock.json
 

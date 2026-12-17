@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Box, Plus } from "lucide-react";
 import { AnalyticsPreferencesButton } from "@/components/AnalyticsConsent";
 import { workProjects } from "@/data/work-projects";
 import { siteConfig } from "@/lib/site";
@@ -70,6 +70,12 @@ function Hero() {
     <section className={styles.hero}>
       <div className={styles.wrap}>
         <div>
+          {/* Full navigation keeps the standalone experience out of Next's prefetch queue. */}
+          <a className={styles.worldLink} href="/world">
+            <Box size={17} aria-hidden />
+            Portfolio in 3D
+            <ArrowRight size={15} aria-hidden />
+          </a>
           <h1>
             Websites that turn
             <br />
